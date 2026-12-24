@@ -1,0 +1,3 @@
+# Keep the app association file in the published site.
+include:
+  - .well-known
