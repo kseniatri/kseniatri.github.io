@@ -6,7 +6,8 @@
   <meta name="theme-color" content="#f5f2ff">
   <meta name="description" content="Ksenia Trifonova — independent developer of thoughtful iOS applications. Explore my selected apps.">
   <title>Ksenia Trifonova · App Developer</title>
-  <link rel="stylesheet" href="portfolio.css?v=symbol-alignment">
+  <script src="theme.js?v=1"></script>
+  <link rel="stylesheet" href="portfolio.css?v=site-theme">
   <script src="apps.js?v=eggy-store" defer></script>
   <script src="portfolio.js?v=eggy-store" defer></script>
   <script src="symbol.js?v=symbol-fit" defer></script>
@@ -15,7 +16,17 @@
   <header class="hero-shell">
     <nav class="nav wrap" aria-label="Main navigation">
       <a class="brand" href="#top" aria-label="Ksenia Trifonova, home">KT<span>.</span></a>
-      <div class="nav-links"><a href="#apps">Apps</a><a href="#about">About</a><a href="#contact">Contact <span aria-hidden="true">↗</span></a></div>
+      <div class="nav-links"><a href="#apps">Apps</a><a href="#about">About</a><a href="#contact">Contact <span aria-hidden="true">↗</span></a>
+        <button class="theme-toggle" type="button" aria-label="Switch theme" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path class="theme-moon" d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z"/>
+            <g class="theme-sun">
+              <circle cx="12" cy="12" r="4"/>
+              <path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/>
+            </g>
+          </svg>
+        </button>
+      </div>
     </nav>
     <div class="hero wrap">
       <div class="intro">

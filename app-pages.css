@@ -1,10 +1,5 @@
-.app-page {
-  --app-panel: #f1eaff;
-  --app-panel-bright: #faf7ff;
-}
-
 .app-header {
-  background: #f3edff;
+  background: var(--header);
 }
 
 .app-nav-start {
@@ -31,8 +26,8 @@
 }
 
 .app-hero-shell {
-  background: radial-gradient(ellipse at 76% 18%, #e4d5ff, transparent 68%),
-    linear-gradient(#f3edff, var(--paper));
+  background: radial-gradient(ellipse at 76% 18%, var(--app-glow), transparent 68%),
+    linear-gradient(var(--header), var(--paper));
 }
 
 .app-hero {
@@ -47,7 +42,7 @@
   display: flex;
   align-items: center;
   gap: 12px;
-  color: #523782;
+  color: var(--accent-text);
   font-size: 16px;
   font-weight: 700;
 }
@@ -80,20 +75,20 @@
   margin-top: 26px;
   padding: 10px 19px;
   border-radius: 999px;
-  background: #6334c4;
-  color: #fff;
+  background: var(--action);
+  color: var(--action-ink);
   font-size: 15px;
   font-weight: 650;
 }
 
-.app-action:hover { background: #50269e; }
+.app-action:hover { background: var(--action-hover); }
 
 .app-hero-art {
   position: relative;
   aspect-ratio: 7 / 5;
   border-radius: 9.25% / 12.95%;
   overflow: hidden;
-  background: radial-gradient(ellipse at 50% 32%, #faf7ff, #ddcbff);
+  background: radial-gradient(ellipse at 50% 32%, var(--app-panel-bright), var(--app-art-edge));
 }
 
 .app-hero-art img {
@@ -158,13 +153,13 @@
 .language-band {
   padding: clamp(22px, 4vw, 54px);
   border-radius: clamp(24px, 4vw, 50px);
-  background: linear-gradient(130deg, #e9ddff, #f8f3ff);
+  background: linear-gradient(130deg, var(--support-panel), var(--app-panel-bright));
 }
 
 .app-content #contact p:last-child { margin-bottom: 0; }
 
 .app-content a {
-  color: #5832ab;
+  color: var(--accent-text);
   text-decoration: underline;
   text-underline-offset: .18em;
 }

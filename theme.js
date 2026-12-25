@@ -1,0 +1,64 @@
+(() => {
+  const root = document.documentElement;
+  const system = window.matchMedia('(prefers-color-scheme: dark)');
+  const storageKey = 'kseniatri-theme';
+  const browserColor = document.querySelector('meta[name="theme-color"]');
+  let preference;
+  let button;
+
+  function readPreference() {
+    try {
+      const saved = JSON.parse(localStorage.getItem(storageKey));
+      if (saved?.systemDark === system.matches && ['light', 'dark'].includes(saved.theme)) {
+        return saved.theme;
+      }
+    } catch {}
+  }
+
+  function applyTheme() {
+    const theme = preference ?? (system.matches ? 'dark' : 'light');
+    root.dataset.theme = theme;
+    browserColor.content = theme === 'dark' ? '#21182d' : '#f3edff';
+    if (button) {
+      const label = theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode';
+      button.setAttribute('aria-label', label);
+      button.title = label;
+    }
+  }
+
+  preference = readPreference();
+  applyTheme();
+
+  document.addEventListener('DOMContentLoaded', () => {
+    button = document.querySelector('.theme-toggle');
+    applyTheme();
+    button.hidden = false;
+    button.addEventListener('click', () => {
+      preference = root.dataset.theme === 'dark' ? 'light' : 'dark';
+      try {
+        localStorage.setItem(storageKey, JSON.stringify({ theme: preference, systemDark: system.matches }));
+      } catch {}
+      applyTheme();
+    });
+  });
+
+  system.addEventListener('change', () => {
+    preference = undefined;
+    try {
+      localStorage.removeItem(storageKey);
+    } catch {}
+    applyTheme();
+  });
+
+  function syncPreference() {
+    preference = readPreference();
+    applyTheme();
+  }
+
+  window.addEventListener('storage', (event) => {
+    if (event.key === storageKey || event.key === null) syncPreference();
+  });
+  window.addEventListener('pageshow', (event) => {
+    if (event.persisted) syncPreference();
+  });
+})();
