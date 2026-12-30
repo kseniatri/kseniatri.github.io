@@ -42,6 +42,42 @@
   --action-ink: #251439;
 }
 
+:root[data-palette="tennis"] {
+  color-scheme: dark;
+  --ink: #f3f5eb;
+  --muted: #b9bfb0;
+  --purple: #b3ed32;
+  --paper: #10120f;
+  --header: #141710;
+  --surface: #1a1e17;
+  --accent-text: #c1ef70;
+  --hero-glow: #27321c;
+  --hero-halo: #1d2518;
+  --app-glow: #252e1c;
+  --app-panel: #20251b;
+  --app-panel-bright: #191d16;
+  --app-art-edge: #151911;
+  --support-panel: #28331c;
+  --action: #b3ed32;
+  --action-hover: #c6fa59;
+  --action-ink: #152006;
+}
+
+:root[data-palette="tennis"][data-theme="light"] {
+  --ink: #f4f6ed;
+  --muted: #c5cbbc;
+  --paper: #1c2019;
+  --header: #22271e;
+  --surface: #292f24;
+  --hero-glow: #333f26;
+  --hero-halo: #272f20;
+  --app-glow: #303b24;
+  --app-panel: #2a3124;
+  --app-panel-bright: #22281d;
+  --app-art-edge: #1c2218;
+  --support-panel: #344326;
+}
+
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--paper); color: var(--ink); line-height: 1.5; }
 a { color: inherit; text-decoration: none; }

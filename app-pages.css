@@ -103,6 +103,10 @@
   object-position: center bottom;
 }
 
+.app-hero-art.tennis-art {
+  background: #0b0b0b;
+}
+
 .app-content {
   display: grid;
   gap: clamp(48px, 7vw, 104px);
