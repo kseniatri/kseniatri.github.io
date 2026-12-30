@@ -34,10 +34,19 @@
   preference = readPreference();
   applyTheme();
 
-  document.addEventListener('DOMContentLoaded', () => {
+  function updateCopyrightYear() {
+    const year = String(new Date().getFullYear());
     document.querySelectorAll('[data-current-year]').forEach((element) => {
-      element.textContent = new Date().getFullYear();
+      element.textContent = year;
     });
+  }
+
+  document.addEventListener('visibilitychange', updateCopyrightYear);
+  window.addEventListener('pageshow', updateCopyrightYear);
+  window.setInterval(updateCopyrightYear, 60 * 60 * 1000);
+
+  document.addEventListener('DOMContentLoaded', () => {
+    updateCopyrightYear();
     button = document.querySelector('.theme-toggle');
     applyTheme();
     if (!button) return;
