@@ -107,6 +107,19 @@
   background: #0b0b0b;
 }
 
+.app-hero-art.tennis-art img {
+  transform: translateY(2%) scale(1.04);
+  transform-origin: center;
+}
+
+.app-hero-art.rain-art img {
+  inset: auto 6% 0;
+  width: 88%;
+  height: 92%;
+  max-height: none;
+  padding-top: 0;
+}
+
 .app-content {
   display: grid;
   gap: clamp(48px, 7vw, 104px);
